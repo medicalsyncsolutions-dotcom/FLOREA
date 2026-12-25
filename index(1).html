@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florea · Valle de los girasoles</title>
+<style>
+body{margin:0;background:linear-gradient(#87cde1,#fff0c6 48%);color:#244e43;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair}
+header{position:fixed;top:10%;width:100%;pointer-events:none}
+h1{font:italic clamp(62px,10vw,122px)/1 Georgia;margin:12px}
+small{font:bold 11px system-ui;letter-spacing:3px}
+p{font:15px system-ui}
+</style>
+<canvas aria-label="Campo de girasoles y margaritas"></canvas>
+<header><small>VALLE DE LOS GIRASOLES</small><h1>Florea</h1><p>Toca el campo para plantar una flor</p></header>
+<script>
+const canvas=document.querySelector('canvas'), c=canvas.getContext('2d'),rand=Math.random;
+function oval(x,y,a,b,color,r=0){
+ c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,r,0,Math.PI*2);c.fill()
+}
+function flower(x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s);
+ c.fillStyle='#386341';c.fillRect(-.055,0,.11,3);
+ oval(.45,1.55,.65,.23,'#477d42',-.65);
+ oval(-.44,2,.62,.25,'#315f42',.6);
+ c.rotate(rand()-.5);
+ const tone=['#ffbf25','#fffbea','#ff936f','#ffce31','#ffeddb'][Math.floor(rand()*5)];
+ for(let j=0;j<13;j++){c.rotate(Math.PI*2/13);oval(0,-.68,.19,.52,tone)}
+ oval(0,0,.5,.5,tone.startsWith('#fff')?'#ef9424':'#844528');
+ oval(-.05,-.04,.34,.34,'#633c2a');c.restore()
+}
+function draw(){
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2);
+ canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
+ const sun=Math.min(w,h)*.066;
+ c.shadowColor='#fff3a4';c.shadowBlur=40;oval(.83*w,.375*h,sun,sun,'#fff6be');c.shadowBlur=0;
+ ['#85ad94','#a3be68','#769e4e','#548445'].forEach((color,i)=>{
+ c.beginPath();c.moveTo(0,h);
+ for(let x=0;x<=w+4;x+=4)c.lineTo(x,h*(.46+i*.055+.045*Math.sin(5*x/w+i*2)));
+ c.lineTo(w,h);c.fillStyle=color;c.fill()
+ });
+ for(let i=0;i<w*1.6;i++){
+ const t=i/(w*1.6),x=rand()*w,y=h*(.54+.52*t),s=1.4+t*t*Math.min(w/15,h/21)*(.36+rand()*.75);
+ oval(x,y,s*.09,s*1.6,rand()<.5?'#8bb34f':'#49793f',rand()-.5);
+ if(rand()<.54)flower(x,y,s)
+ }
+}
+canvas.onclick=e=>{if(e.clientY>innerHeight*.45)flower(e.clientX,e.clientY,32)};
+onresize=draw;draw()
+</script></html>
