@@ -1,49 +1,236 @@
-<!doctype html>
-<html lang="es"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Florea · Valle de los girasoles</title>
-<style>
-body{margin:0;background:linear-gradient(#87cde1,#fff0c6 48%);color:#244e43;text-align:center}
-canvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair}
-header{position:fixed;top:10%;width:100%;pointer-events:none}
-h1{font:italic clamp(62px,10vw,122px)/1 Georgia;margin:12px}
-small{font:bold 11px system-ui;letter-spacing:3px}
-p{font:15px system-ui}
-</style>
-<canvas aria-label="Campo de girasoles y margaritas"></canvas>
-<header><small>VALLE DE LOS GIRASOLES</small><h1>Florea</h1><p>Toca el campo para plantar una flor</p></header>
-<script>
-const canvas=document.querySelector('canvas'), c=canvas.getContext('2d'),rand=Math.random;
-function oval(x,y,a,b,color,r=0){
- c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,r,0,Math.PI*2);c.fill()
-}
-function flower(x,y,s){
- c.save();c.translate(x,y);c.scale(s,s);
- c.fillStyle='#386341';c.fillRect(-.055,0,.11,3);
- oval(.45,1.55,.65,.23,'#477d42',-.65);
- oval(-.44,2,.62,.25,'#315f42',.6);
- c.rotate(rand()-.5);
- const tone=['#ffbf25','#fffbea','#ff936f','#ffce31','#ffeddb'][Math.floor(rand()*5)];
- for(let j=0;j<13;j++){c.rotate(Math.PI*2/13);oval(0,-.68,.19,.52,tone)}
- oval(0,0,.5,.5,tone.startsWith('#fff')?'#ef9424':'#844528');
- oval(-.05,-.04,.34,.34,'#633c2a');c.restore()
-}
-function draw(){
- const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2);
- canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
- const sun=Math.min(w,h)*.066;
- c.shadowColor='#fff3a4';c.shadowBlur=40;oval(.83*w,.375*h,sun,sun,'#fff6be');c.shadowBlur=0;
- ['#85ad94','#a3be68','#769e4e','#548445'].forEach((color,i)=>{
- c.beginPath();c.moveTo(0,h);
- for(let x=0;x<=w+4;x+=4)c.lineTo(x,h*(.46+i*.055+.045*Math.sin(5*x/w+i*2)));
- c.lineTo(w,h);c.fillStyle=color;c.fill()
- });
- for(let i=0;i<w*1.6;i++){
- const t=i/(w*1.6),x=rand()*w,y=h*(.54+.52*t),s=1.4+t*t*Math.min(w/15,h/21)*(.36+rand()*.75);
- oval(x,y,s*.09,s*1.6,rand()<.5?'#8bb34f':'#49793f',rand()-.5);
- if(rand()<.54)flower(x,y,s)
- }
-}
-canvas.onclick=e=>{if(e.clientY>innerHeight*.45)flower(e.clientX,e.clientY,32)};
-onresize=draw;draw()
-</script></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florea | Iniciar sesión</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #fff8f2, #f7e2e8, #e4eddf);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 24px;
+        }
+
+        .login {
+            background: rgba(255, 253, 249, 0.9);
+            width: 100%;
+            max-width: 420px;
+            padding: 45px 35px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(122, 87, 100, 0.12);
+            border: 1px solid white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 65px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 400;
+            color: #72876a;
+            letter-spacing: 4px;
+        }
+
+        .subtitulo {
+            color: #a18b83;
+            font-size: 14px;
+            margin: 10px 0 35px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #687660;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e9dfd8;
+            border-radius: 15px;
+            background: #fffdf9;
+            font-family: inherit;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: 2px solid #a7b99e;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: #829b78;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #687f60;
+            transform: translateY(-3px);
+        }
+
+        .registro {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #947e77;
+        }
+
+        .registro a {
+            color: #a85e73;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .version {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #897b74;
+        }
+
+        .petalo {
+            position: fixed;
+            top: -40px;
+            font-size: 25px;
+            animation: caer 12s linear infinite;
+            pointer-events: none;
+        }
+
+        .petalo:nth-child(1) {
+            left: 10%;
+            animation-delay: -2s;
+        }
+
+        .petalo:nth-child(2) {
+            left: 25%;
+            animation-delay: -8s;
+        }
+
+        .petalo:nth-child(3) {
+            left: 75%;
+            animation-delay: -5s;
+        }
+
+        .petalo:nth-child(4) {
+            left: 90%;
+            animation-delay: -10s;
+        }
+
+        .petalo:nth-child(5) {
+            left: 50%;
+            animation-delay: -4s;
+        }
+
+        @keyframes caer {
+            from {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .petalo {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <span class="petalo" aria-hidden="true">🌸</span>
+    <span class="petalo" aria-hidden="true">🌸</span>
+    <span class="petalo" aria-hidden="true">🌸</span>
+    <span class="petalo" aria-hidden="true">🌸</span>
+    <span class="petalo" aria-hidden="true">🌸</span>
+
+    <main class="login">
+
+        <div class="logo">🌱</div>
+
+        <h1>Florea</h1>
+
+        <p class="subtitulo">
+            Cada pequeño hábito hace florecer tu mundo.
+        </p>
+
+        <form id="login-form">
+
+            <label for="email">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="correo@ejemplo.com"
+                required
+            >
+
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="••••••••"
+                required
+            >
+
+            <button type="submit">
+                Entrar a mi jardín 🌿
+            </button>
+
+        </form>
+
+        <p class="registro">
+            ¿Primera vez aquí?
+            <a href="#">Crear cuenta</a>
+        </p>
+
+        <p class="version">
+            FLOREA · Versión 0.1.0
+        </p>
+
+    </main>
+
+    <script>
+        const formulario = document.getElementById("login-form");
+
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            alert("🌸 Bienvenida a Florea. Prueba visual exitosa.");
+        });
+    </script>
+
+</body>
+</html>
